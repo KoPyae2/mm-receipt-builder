@@ -1,4 +1,4 @@
-import { View, ScrollView, Pressable, Alert } from "react-native";
+import { View, ScrollView, Pressable } from "react-native";
 import { useRouter } from "expo-router";
 import {
   ChevronLeft,
@@ -74,17 +74,13 @@ export default function Settings() {
             icon={<Upload size={20} color="#FF9500" strokeWidth={2.5} />}
             label={t("backupExport")}
             value={t("backupDescription")}
-            onPress={() =>
-              Alert.alert(t("backupExport"), t("comingSoon"))
-            }
+            onPress={() => router.push("/settings/backup")}
           />
           <GroupedListRow
             icon={<Download size={20} color="#5856D6" strokeWidth={2.5} />}
             label={t("backupImport")}
             value={t("restoreDescription")}
-            onPress={() =>
-              Alert.alert(t("backupImport"), t("comingSoon"))
-            }
+            onPress={() => router.push("/settings/backup")}
             isLast
           />
         </GroupedList>

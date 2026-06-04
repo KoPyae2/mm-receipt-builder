@@ -15,6 +15,7 @@ export default function RootLayout() {
           <Stack.Screen name="invoice/[id]" />
           <Stack.Screen name="settings/index" />
           <Stack.Screen name="settings/profile" />
+          <Stack.Screen name="settings/backup" />
         </Stack>
       </BottomSheetModalProvider>
     </GestureHandlerRootView>

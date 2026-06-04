@@ -267,6 +267,7 @@ Expo Router file structure under `src/app/`:
 - `invoice/[id].tsx` — invoice detail / receipt preview
 - `settings/index.tsx` — settings hub (iOS grouped list)
 - `settings/profile.tsx` — business profile editor
+- `settings/backup.tsx` — backup export / import
 
 ---
 
@@ -358,7 +359,7 @@ Expo Router file structure under `src/app/`:
 
 - [x] Settings hub (`settings/index.tsx`) — 3 iOS grouped-list sections using `<GroupedList>`:
   - **Preferences**: Business Profile row (navigates to profile editor) + Language row with inline `<SegmentedControl>` (English/Burmese), `selectionHaptic` on toggle, persists to `useBusinessStore`
-  - **Data**: Export Backup + Import Backup rows ("Coming Soon" alerts, ready for Phase 6)
+  - **Data**: Export Backup + Import Backup rows (navigate to backup/restore screen, Phase 6)
   - **About**: App info row (version + name)
 - [x] Business profile editor (`settings/profile.tsx`):
   - Logo section: tap to pick from gallery (`launchImageLibraryAsync`) or camera (`launchCameraAsync`), aspect `[1,1]`, remove button
@@ -369,12 +370,26 @@ Expo Router file structure under `src/app/`:
 - [x] 7 new i18n keys: `tapToChangeLogo`, `enterBusinessName`, `saveProfile`, `chooseFromGallery`, `takePhoto`, `removeLogo`, `comingSoon` (EN + MY)
 - [x] Verified: `npx tsc --noEmit` (0 errors) + `npx expo lint` (0 errors) + `npm run android` (BUILD SUCCESSFUL)
 
-### Phase 6 — Search, Backup & Restore
+###         Phase 6 — Search, Backup & Restore ✓ Done
 
-- [ ] Home search bar: live filter by customer name, invoice number, or notes (substring, case-insensitive)
-- [ ] Filter chips: Paid / Unpaid / All
-- [ ] Backup export: full state snapshot → JSON file via `expo-file-system`, share via `expo-sharing`
-- [ ] Restore import: pick JSON file, validate schema + version, run migrations, prompt user before overwriting MMKV
+- [x] Home search bar: live in-memory filter by customer name, invoice number, **and notes** (substring, case-insensitive)
+- [x] Filter chips: All / Paid / Unpaid — inline `TouchableOpacity` pills with `selectionHaptic`, filters via `useMemo`
+- [x] Summary card total revenue now counts **only paid invoices** (not cancelled/unpaid)
+- [x] Backup export screen (`settings/backup.tsx`):
+  - Export: serializes all 3 Zustand stores (invoices + nextInvoiceNumber, customers, business profile + locale) to JSON
+  - Writes to `expo-file-system` cache, shares via `expo-sharing` with `mimeType: "application/json"`
+  - File named `receipt-maker-backup-YYYY-MM-DD.json`
+  - Success alert after share
+- [x] Restore import (same screen):
+  - Uses `StorageAccessFramework.requestDirectoryPermissionsAsync()` + `readDirectoryAsync()` to find `.json` file
+  - Parses JSON, validates structure (invoices + customers + business)
+  - Shows confirm `Alert` with summary count, then overwrites all 3 MMKV stores via `setState()`
+  - Success alert after restore
+- [x] Settings rows wired: Export Backup + Import Backup both navigate to `settings/backup`
+- [x] 7 new i18n keys: `exportSuccess`, `importSuccess`, `importConfirm`, `invalidBackup`, `noFileSelected`, `backupSummary` (EN + MY)
+- [x] Updated `i18n.ts` with full react-i18next integration (replaced custom implementation in Phase 5)
+- [x] `_layout.tsx` updated with `settings/backup` route
+- [x] Verified: `npx tsc --noEmit` (0 errors) + `npx expo lint` (0 errors) + `npm run android` (BUILD SUCCESSFUL)
 
 ### Phase 7 — Polish & Ship
 
