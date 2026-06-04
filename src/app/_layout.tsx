@@ -1,4 +1,5 @@
 import "../../global.css";
+import "@/lib/i18n";
 
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
@@ -13,6 +14,7 @@ export default function RootLayout() {
           <Stack.Screen name="invoice/new" />
           <Stack.Screen name="invoice/[id]" />
           <Stack.Screen name="settings/index" />
+          <Stack.Screen name="settings/profile" />
         </Stack>
       </BottomSheetModalProvider>
     </GestureHandlerRootView>

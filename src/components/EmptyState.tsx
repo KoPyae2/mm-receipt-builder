@@ -1,8 +1,9 @@
 import { View, Text } from "react-native";
 import { FileText } from "lucide-react-native";
-import { t } from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 
 export function EmptyState() {
+  const { t } = useTranslation();
   return (
     <View className="flex-1 items-center justify-center px-8 py-20">
       <View className="mb-6 h-20 w-20 items-center justify-center rounded-full bg-gray-100">

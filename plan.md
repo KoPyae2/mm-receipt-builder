@@ -354,15 +354,20 @@ Expo Router file structure under `src/app/`:
 - [x] 4 new i18n keys: `qty`, `price`, `amt`, `noBusinessProfile` (EN + MY)
 - [x] Verified: `npx tsc --noEmit` (0 errors) + `npx expo lint` (0 errors, 0 warnings) + `npm run android` (BUILD SUCCESSFUL)
 
-### Phase 5 — Settings
+### Phase 5 — Settings ✓ Done
 
-- [ ] **iOS grouped-list layout**: white rows in a rounded white block on `#F2F2F7` background (`<GroupedList />` primitive)
-- [ ] Each row: left Lucide icon + label + right `ChevronRight` icon for navigation
-- [ ] Settings sections: Business Profile, Language, Backup / Restore, About
-- [ ] Business profile editor: name, phone, address, Facebook/social, logo (image picker)
-- [ ] Logo stored locally; injected into receipt header when present
-- [ ] Language toggle via `<SegmentedControl />` (Burmese ↔ English) — `selectionHaptic` on change, persists to Zustand, applies reactively
-- [ ] Backup / restore rows navigate to their own screens
+- [x] Settings hub (`settings/index.tsx`) — 3 iOS grouped-list sections using `<GroupedList>`:
+  - **Preferences**: Business Profile row (navigates to profile editor) + Language row with inline `<SegmentedControl>` (English/Burmese), `selectionHaptic` on toggle, persists to `useBusinessStore`
+  - **Data**: Export Backup + Import Backup rows ("Coming Soon" alerts, ready for Phase 6)
+  - **About**: App info row (version + name)
+- [x] Business profile editor (`settings/profile.tsx`):
+  - Logo section: tap to pick from gallery (`launchImageLibraryAsync`) or camera (`launchCameraAsync`), aspect `[1,1]`, remove button
+  - Form fields in `<AppCard>`: name, phone, address, Facebook/social — pre-populated from `useBusinessStore`
+  - Save button calls `updateProfile()` + `setLogoUri()` + `lightHaptic` + `router.back()`
+  - Logo URI stored directly in MMKV, displayed in `ReceiptLayout` header when present
+- [x] `_layout.tsx` updated with `settings/profile` route registration
+- [x] 7 new i18n keys: `tapToChangeLogo`, `enterBusinessName`, `saveProfile`, `chooseFromGallery`, `takePhoto`, `removeLogo`, `comingSoon` (EN + MY)
+- [x] Verified: `npx tsc --noEmit` (0 errors) + `npx expo lint` (0 errors) + `npm run android` (BUILD SUCCESSFUL)
 
 ### Phase 6 — Search, Backup & Restore
 

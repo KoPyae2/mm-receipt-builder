@@ -10,12 +10,13 @@ import { SquircleButton } from "@/components/SquircleButton";
 import { ReceiptLayout } from "@/components/ReceiptLayout";
 import { useInvoiceStore } from "@/stores/invoiceStore";
 import { useBusinessStore } from "@/stores/businessStore";
-import { t } from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 import { lightHaptic } from "@/lib/haptics";
 
 export default function InvoiceDetail() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { t } = useTranslation();
   const invoice = useInvoiceStore((s) => s.getInvoiceById(id ?? ""));
   const profile = useBusinessStore((s) => s.profile);
   const viewShotRef = useRef<any>(null);

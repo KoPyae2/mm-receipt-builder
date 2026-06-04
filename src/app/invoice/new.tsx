@@ -20,12 +20,14 @@ import {
   Building,
   Users,
   ChevronRight,
+  Square,
+  CheckSquare,
 } from "lucide-react-native";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { generateId } from "@/lib/id";
 import { useInvoiceStore } from "@/stores/invoiceStore";
 import { useCustomerStore } from "@/stores/customerStore";
-import { t } from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 import { formatMMK, formatPhone, isValidMyanmarPhone } from "@/lib/format";
 import { lightHaptic, selectionHaptic } from "@/lib/haptics";
 import { BlurHeader } from "@/components/BlurHeader";
@@ -55,8 +57,10 @@ interface FormItem {
 
 export default function NewInvoice() {
   const router = useRouter();
+  const { t } = useTranslation();
   const addInvoice = useInvoiceStore((s) => s.addInvoice);
   const searchCustomers = useCustomerStore((s) => s.searchCustomers);
+  const addCustomer = useCustomerStore((s) => s.addCustomer);
 
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -69,6 +73,7 @@ export default function NewInvoice() {
   const [paymentReference, setPaymentReference] = useState("");
   const [statusIndex, setStatusIndex] = useState(0);
   const [notes, setNotes] = useState("");
+  const [saveCustomer, setSaveCustomer] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
 
   const paymentSheetRef = useRef<BottomSheetModal>(null);
@@ -115,7 +120,7 @@ export default function NewInvoice() {
     } else {
       router.back();
     }
-  }, [hasChanges, router]);
+  }, [hasChanges, router, t]);
 
   const addItemRow = () => {
     setItems((prev) => [
@@ -207,6 +212,23 @@ export default function NewInvoice() {
       status: statusIndex === 0 ? "paid" : "unpaid",
     });
 
+    if (saveCustomer) {
+      const existing = searchCustomers(customerName.trim());
+      const exists = existing.some(
+        (c) => c.name.toLowerCase() === customerName.trim().toLowerCase(),
+      );
+      if (!exists) {
+        addCustomer({
+          name: customerName.trim(),
+          phone: isValidMyanmarPhone(customerPhone)
+            ? formatPhone(customerPhone)
+            : customerPhone.trim(),
+          address: customerAddress.trim() || undefined,
+          isArchived: false,
+        });
+      }
+    }
+
     router.back();
   };
 
@@ -276,6 +298,23 @@ export default function NewInvoice() {
               placeholderTextColor="#C7C7CC"
               className="mb-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-base text-black"
             />
+            <Pressable
+              onPress={() => {
+                setSaveCustomer(!saveCustomer);
+                selectionHaptic();
+                markDirty();
+              }}
+              className="mb-3 flex-row items-center rounded-xl bg-gray-50 px-4 py-3"
+            >
+              {saveCustomer ? (
+                <CheckSquare size={20} color="#007AFF" strokeWidth={2.5} />
+              ) : (
+                <Square size={20} color="#C7C7CC" strokeWidth={2.5} />
+              )}
+              <Text className="ml-2 text-sm text-black">
+                {t("addToSavedCustomers")}
+              </Text>
+            </Pressable>
             <Pressable
               onPress={() => {
                 selectionHaptic();

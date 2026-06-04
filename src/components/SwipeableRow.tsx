@@ -6,8 +6,8 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import { useTranslation } from "react-i18next";
 import { destructiveHaptic } from "@/lib/haptics";
-import { t } from "@/lib/i18n";
 
 interface SwipeableRowProps {
   children: React.ReactNode;
@@ -17,6 +17,7 @@ interface SwipeableRowProps {
 const DELETE_BUTTON_WIDTH = 80;
 
 export function SwipeableRow({ children, onDelete }: SwipeableRowProps) {
+  const { t } = useTranslation();
   const translateX = useSharedValue(0);
   const isOpen = useSharedValue(false);
 

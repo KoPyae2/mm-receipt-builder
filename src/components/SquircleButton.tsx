@@ -1,4 +1,4 @@
-import { Pressable, View, Text } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import { lightHaptic } from "@/lib/haptics";
 
 type ButtonVariant = "primary" | "secondary" | "destructive";
@@ -38,7 +38,7 @@ export function SquircleButton({
   const styles = variantStyles[variant];
 
   return (
-    <Pressable
+    <TouchableOpacity
       onPress={() => {
         if (!disabled) {
           lightHaptic();
@@ -57,7 +57,7 @@ export function SquircleButton({
       ) : (
         children
       )}
-    </Pressable>
+    </TouchableOpacity>
   );
 }
 

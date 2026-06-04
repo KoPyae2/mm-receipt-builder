@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { zustandMMKVStorage } from "@/storage/mmkv";
 import type { BusinessProfile, Locale } from "@/types";
-import { setLocale } from "@/lib/i18n";
+import { changeLanguage } from "@/lib/i18n";
 
 interface BusinessState {
   profile: BusinessProfile;
@@ -37,7 +37,7 @@ export const useBusinessStore = create<BusinessState>()(
         })),
 
       setLocaleState: (locale) => {
-        setLocale(locale);
+        changeLanguage(locale);
         set({ locale });
       },
     }),
@@ -50,7 +50,7 @@ export const useBusinessStore = create<BusinessState>()(
       },
       onRehydrateStorage: () => (state) => {
         if (state) {
-          setLocale(state.locale);
+          changeLanguage(state.locale);
         }
       },
     },

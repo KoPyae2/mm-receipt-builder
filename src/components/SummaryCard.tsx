@@ -1,7 +1,7 @@
 import { View, Text } from "react-native";
 import { FileText, TrendingUp } from "lucide-react-native";
 import { AppCard } from "./AppCard";
-import { t } from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 import { formatMMK } from "@/lib/format";
 
 interface SummaryCardProps {
@@ -10,6 +10,7 @@ interface SummaryCardProps {
 }
 
 export function SummaryCard({ invoiceCount, totalRevenue }: SummaryCardProps) {
+  const { t } = useTranslation();
   return (
     <AppCard className="mx-4 mb-3 px-0">
       <View className="flex-row">

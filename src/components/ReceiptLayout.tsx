@@ -8,7 +8,7 @@ import {
 } from "lucide-react-native";
 import type { Invoice, BusinessProfile, PaymentMethod } from "@/types";
 import { formatMMK, formatDateDDMMYYYY } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 
 interface ReceiptLayoutProps {
   invoice: Invoice;
@@ -32,6 +32,7 @@ const STATUS_COLORS: Record<Invoice["status"], string> = {
 };
 
 export function ReceiptLayout({ invoice, profile }: ReceiptLayoutProps) {
+  const { t } = useTranslation();
   const paymentIcon = PAYMENT_ICONS[invoice.paymentMethod];
   const PaymentIcon = paymentIcon.icon;
 

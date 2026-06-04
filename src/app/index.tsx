@@ -3,7 +3,7 @@ import { View, FlatList, RefreshControl, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { Settings, Plus } from "lucide-react-native";
 import { useInvoiceStore } from "@/stores/invoiceStore";
-import { t } from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 import { destructiveHaptic } from "@/lib/haptics";
 import { BlurHeader } from "@/components/BlurHeader";
 import { SearchBar } from "@/components/SearchBar";
@@ -15,6 +15,7 @@ import { SquircleButton } from "@/components/SquircleButton";
 
 export default function Home() {
   const router = useRouter();
+  const { t } = useTranslation();
   const invoices = useInvoiceStore((s) => s.invoices);
   const deleteInvoice = useInvoiceStore((s) => s.deleteInvoice);
 
@@ -54,7 +55,7 @@ export default function Home() {
         },
       ]);
     },
-    [deleteInvoice],
+    [deleteInvoice, t],
   );
 
   return (

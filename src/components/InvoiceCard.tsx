@@ -3,7 +3,7 @@ import { Circle } from "lucide-react-native";
 import { AppCard } from "./AppCard";
 import type { Invoice } from "@/types";
 import { formatMMK, formatDateDDMMYYYY } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 
 interface InvoiceCardProps {
   invoice: Invoice;
@@ -20,6 +20,7 @@ const statusConfig: Record<
 };
 
 export function InvoiceCard({ invoice, onPress }: InvoiceCardProps) {
+  const { t } = useTranslation();
   const status = statusConfig[invoice.status];
   const customerName = invoice.customerSnapshot.name || t("walkInCustomer");
   const formattedTotal = formatMMK(invoice.total);

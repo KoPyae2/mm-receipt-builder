@@ -1,4 +1,4 @@
-import { Pressable, View, Text } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import { selectionHaptic } from "@/lib/haptics";
 
 interface SegmentedControlProps {
@@ -17,8 +17,9 @@ export function SegmentedControl({
       {options.map((option, index) => {
         const isSelected = index === selectedIndex;
         return (
-          <Pressable
+          <TouchableOpacity
             key={option}
+            activeOpacity={0.7}
             onPress={() => {
               selectionHaptic();
               onChange(index);
@@ -36,7 +37,7 @@ export function SegmentedControl({
             >
               {option}
             </Text>
-          </Pressable>
+          </TouchableOpacity>
         );
       })}
     </View>
