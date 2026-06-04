@@ -335,21 +335,24 @@ Expo Router file structure under `src/app/`:
 - [x] `_layout.tsx` updated with all route screen entries
 - [x] Verified: `npx tsc --noEmit` (0 errors) + `npx expo lint` (0 errors, 0 warnings) + `npm run android` (BUILD SUCCESSFUL)
 
-### Phase 4 — Receipt Preview & Sharing
+### Phase 4 — Receipt Preview & Sharing ✓ Done
 
-- [ ] Printable receipt layout (NativeWind):
-  - Header: business name, phone, address, logo
-  - Invoice number + `DD/MM/YYYY` date + customer info
-  - Itemized table (description, qty, unit price, amount)
-  - Subtotal / discount / total rows (bold total)
-  - Payment method badge + optional reference
-  - Notes
-  - Footer: small thank-you line in Burmese + English
-- [ ] Wrap receipt `<View>` in `<ViewShot>` for PNG capture
-- [ ] "Share" button → `expo-sharing` (Viber, Messenger, Gallery, Files)
-- [ ] "Save to Gallery" button → `expo-file-system` + `expo-sharing` to Android MediaStore
-- [ ] Back action returns to home; invoice is auto-saved on entry
-- [ ] `lightHaptic` on save, `lightHaptic` on share
+- [x] `ReceiptLayout` component — white printable receipt View with `collapsable={false}`:
+  - Header: business name, phone, address, logo (from `useBusinessStore`)
+  - Invoice number + `DD/MM/YYYY` date + customer info section
+  - Itemized table: description, qty, unit price, amount — each with column headers
+  - Subtotal / discount (red `−` prefix if >0) / total rows (bold, separated by border)
+  - Payment method badge with colored icon + reference + status dot (Paid=green, Unpaid=orange, Cancelled=gray)
+  - Notes section (if present)
+  - Footer: Burmese "ဝယ်ယူအားပေးမှုကို ကျေးဇူးတင်ပါသည်။" + English thank-you
+- [x] Wrap receipt in `<ViewShot>` for PNG capture on-demand (not on mount)
+- [x] "Share" button → `viewShotRef.current.capture()` → `Sharing.shareAsync("file://" + uri, { mimeType: "image/png" })` → native share sheet (Viber, Messenger, Gallery, Files)
+- [x] "Save to Gallery" button → capture → copy to `FileSystem.documentDirectory` via `expo-file-system/legacy` → `MediaLibrary.saveToLibraryAsync()` → actual file save to device gallery + success alert
+- [x] Both buttons trigger `lightHaptic` on press
+- [x] Back action returns to home; invoice already persisted from Phase 3
+- [x] `invoice/[id].tsx` loads invoice from `useInvoiceStore.getInvoiceById(id)`, shows "not found" state if missing
+- [x] 4 new i18n keys: `qty`, `price`, `amt`, `noBusinessProfile` (EN + MY)
+- [x] Verified: `npx tsc --noEmit` (0 errors) + `npx expo lint` (0 errors, 0 warnings) + `npm run android` (BUILD SUCCESSFUL)
 
 ### Phase 5 — Settings
 
